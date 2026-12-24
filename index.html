@@ -508,7 +508,7 @@ function showDex(back){loadSave();const d=SAVE.dex||{s:{},t:{}},ds=d.s||{},dt=d.
  const bs=BOSSES.slice().sort((a,b)=>(dt[a.n]?0:1)-(dt[b.n]?0:1)).map(b=>{const seen=dt[b.n],im=ASSET.img[(seen?'boss2_':'boss_')+b.n]||ASSET.img['boss_'+b.n];return `<div class="dx${seen?' on':''}"><img src="${im&&im.src?im.src:''}"><b>${seen?b.n:'？？？'}</b><span>${seen?'真身':'未現形'}</span></div>`}).join('');
  delete ov.dataset.wm;ov.classList.remove('home');ov.style.backgroundImage='';ov.innerHTML=`<div class="hd"><button class="back" id="bk">‹</button><div>見聞錄</div><div class="sil">${n} / ${all}</div></div><div class="list" style="max-height:82vh"><div class="dxh">神將第二招</div><div class="dxg">${hs}</div><div class="dxh">妖王真身</div><div class="dxg">${bs}</div></div>`;ov.classList.add('on');ov.scrollTop=0;setTimeout(()=>{ov.scrollTop=0},60);document.getElementById('bk').onclick=back||showTitle}
 function svn(u){return TEST||(u.plv||0)>=3?(u.sv||0)+1:1}
-function tfOn(){if(TEST)return true;if(MODE==='stage')return !!VAR||STI>=20||(STI+1)%10===0;if(MODE==='end')return wave>=10;return !!(SAVE&&SAVE.rank&&SAVE.rank.st>=3)}
+function tfOn(){if(TEST)return true;if(MODE==='stage')return !!VAR||STI>=20||(STI+1)%10===0;if(MODE==='end')return wave>=10;return !!(SAVE&&SAVE.rank&&SAVE.rank.st>=10)}
 function fbLv(k){return SAVE&&SAVE.fb&&SAVE.fb[k]?SAVE.fb[k].lv:0}
 function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function daily(){if(!SAVE.daily||SAVE.daily.date!==today())SAVE.daily={date:today(),clear:0,awaken:0,palm:0,got:[]};return SAVE.daily}
