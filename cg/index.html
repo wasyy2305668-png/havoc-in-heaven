@@ -418,7 +418,7 @@ html[lang=en] .homen span{font-size:11px}
 @keyframes gspin{to{transform:rotate(360deg)}}
 @keyframes gfadein{from{opacity:0}to{opacity:1}}
 @keyframes gfl{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(2.2)}}
-#sidebg{position:fixed;inset:-40px;z-index:0;background:#120c06 center/cover no-repeat;filter:blur(14px) brightness(.5) saturate(.9);transition:background-image .6s;pointer-events:none;display:none}
+#sidebg{position:fixed;inset:-40px;z-index:0;background:#120c06 center 14%/cover no-repeat;filter:blur(5px) brightness(.62) saturate(.95);transition:background-image .6s;pointer-events:none;display:none}
 html.wide #sidebg{display:block}
 html.wide body{background:#120c06}
 html.wide #app{z-index:1;box-shadow:0 0 0 2px #c9a65a,0 0 0 5px rgba(60,36,10,.9),0 0 60px 12px rgba(0,0,0,.8)}
@@ -729,7 +729,7 @@ const CG=(()=>{const S=window.__CG||null;let play=false,adOn=false,mut=false,bus
 window.__cg=CG;
 
 /* ===== 匿名玩家數據：不發玩家編號；裝置自己記「第一次」與嘗試次數，只回報計數。傳不出去就丟在佇列，絕不影響遊戲 ===== */
-const GV='v198';
+const GV='v199';
 const TL=(()=>{const NOP={on:false,start(){},stageEnd(){},vsEnd(){},endEnd(){},ad(){}};
  try{
  const q=new URLSearchParams(location.search);
@@ -773,14 +773,14 @@ const TL=(()=>{const NOP={on:false,start(){},stageEnd(){},vsEnd(){},endEnd(){},a
   endEnd(w){try{ev('en',Math.min(80,w|0));flush(false)}catch(e){}},
   ad(id){try{ev('ac',id==='rv'?1:id==='shr'?3:2,cur?cur.i:0)}catch(e){}}};
  }catch(e){return NOP}})();
-window.__tl=TL;
+window.__tl=TL;window.__sc=()=>[SCENE,SCENEV];
 /* ===== 橫式外框：兩側鋪上目前畫面的背景圖 ===== */
 (()=>{try{const el=document.createElement('div');el.id='sidebg';document.body.insertBefore(el,document.body.firstChild);let cur='';
  const pick=()=>{try{if(innerWidth<=document.getElementById('app').clientWidth+8)return '';
-  if(state==='play'||state==='over'&&!ov.classList.contains('on')){const k=SCENEV?'bg_'+SCENEV:'';const im=k&&ASSET.img[k];if(im&&im.src)return im.src}
+  if(state==='play'||state==='over'&&!ov.classList.contains('on')){const ok=i=>i&&i.complete&&i.naturalWidth&&i.src;const v=SCENEV&&ASSET.img['bg_'+SCENEV];const s=ok(v)||ok(IMGS['bg_'+SCENE])||ok(IMGS.bg);if(s)return s}
   const hb=ov.querySelector('.hbg');const a=(hb&&hb.style.backgroundImage)||ov.style.backgroundImage||'';const m=a.match(/url\(["']?([^"')]+)["']?\)/);if(m)return m[1];
   if(ov.classList.contains('home'))return 'assets/img/bg_title.jpg'}catch(e){}return cur||'assets/img/bg_title.jpg'};
- setInterval(()=>{const s=pick();if(s!==cur){cur=s;el.style.backgroundImage=s?'url('+s+')':'none';document.documentElement.classList.toggle('wide',!!s)}},400)}catch(e){}})();
+ setInterval(()=>{const s=pick();if(s!==cur){cur=s;el.style.backgroundImage=s?'url("'+s+'")':'none';document.documentElement.classList.toggle('wide',!!s)}},400)}catch(e){}})();
 
 const IMGS={};for(const k of ['bg','logo','bg_wind','bg_fire','bg_mist','bg_buddha','bg_sea','bg_night','bg_sky'])if(window.IMG&&IMG[k]){IMGS[k]=new Image();IMGS[k].onload=()=>{bgC=null};IMGS[k].src=IMG[k]}
 /* ---------- 音效 ---------- */
